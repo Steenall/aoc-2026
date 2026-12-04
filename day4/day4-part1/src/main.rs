@@ -18,7 +18,7 @@ fn create_pattern_for_size(line: &str, size: usize) -> Option<String> {
             }
         }
         pattern.push(current_suggestion_char_in_pattern);
-        
+
     }
     Some(pattern)
 }
