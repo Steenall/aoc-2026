@@ -2,10 +2,9 @@ fn create_pattern_for_size(line: &str, size: usize) -> Option<String> {
     let mut pattern = String::new();
     //println!("Creating pattern for line: {} with size: {}", line, size);
     for i in 0..size {
-        let mut current_suggestion_char_in_pattern: char = ' ';
         // char ' ' is used for a jocker char, can be replaced by the neighboring char
+        let mut current_suggestion_char_in_pattern = ' ';
         //println!("Line: {}/{}", i, size);
-        // j = 0...line.len with step size
         for j in (i..line.len()).step_by(size) {
             //println!("Char: {}", i*size+j);
             let current_char = line.chars().nth(j).unwrap();
