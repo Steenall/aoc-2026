@@ -1,0 +1,112 @@
+use std::collections::HashSet;
+
+/**
+ * Quicker function to convert a u32 to an octal u32
+ * format! function will create a string but we will need to convert to u32 after
+ */
+fn to_octal(mut n: u32) -> u32 {
+    let mut result = 0;
+    let mut multiplier = 1;
+
+    while n > 0 {
+        result += (n % 8) * multiplier;
+        n /= 8;
+        multiplier *= 10;
+    }
+
+    result
+}
+
+/**
+ * Execute one instruction for the microwave
+ */
+fn execute_instruction(instruction: &str, current_value: u32) -> Result<u32, String> {
+    // empty instruction
+    if instruction.is_empty() {
+        return Ok(current_value);
+    }
+    // single number instruction
+    if instruction.len() == 1 {
+        return instruction.parse::<u32>()
+            .map(|value| current_value*10+value)
+            .map_err(|_| "Invalid number".to_string());
+    }
+    // exact equal instruction
+    let result_fixed_string = match instruction {
+        "oct" => Ok(to_octal(current_value.clone())),
+        "bksp" => Ok(current_value/10),
+        _ => Err("No valid instruction found".to_string())
+    };
+    if result_fixed_string.is_err() {
+
+        // replace instruction
+        if instruction.contains("->") {
+            let char1 = instruction.chars().nth(0).unwrap();
+            let char2 = instruction.chars().nth(instruction.len()-1).unwrap();
+            return current_value
+                .to_string()
+                .chars()
+                .map(|c| if c == char1 { char2 } else { c })
+                .collect::<String>()
+                .parse::<u32>()
+                .map_err(|_| "Invalid number".to_string());
+        }
+        // instruction that ends with a number
+        let num_str = instruction.chars().last().ok_or("Invalid number".to_string())?;
+        let current_number = num_str
+            .to_string()
+            .parse::<u32>()
+            .map_err(|_| format!("Impossible to read number from string {}", num_str));
+        if current_number.is_err() {
+            return result_fixed_string;
+        }
+        if instruction.contains('*') {
+            return Ok(current_value * current_number?);
+        } else if instruction.contains('/') {
+            return Ok(current_value / current_number?);
+        } else {
+            return result_fixed_string;
+        }
+    }else {
+        return result_fixed_string;
+    }
+}
+
+fn execute_all_instruction(instruction_sets : &Vec<&str>, current_value : u32, results : &mut HashSet<u32>){
+    if !results.contains(&current_value) && current_value < 10000 {
+        results.insert(current_value);
+        for i in instruction_sets {
+            let next_value = execute_instruction(i, current_value);
+            if next_value.is_err() {
+                panic!("error when executing the instruction {} with value {} : {:?}", i, current_value, next_value);
+            }else {
+                execute_all_instruction(instruction_sets, next_value.unwrap(), results);
+            }
+        }
+    }
+}
+
+/**
+ * Using u32 instead of u16 to prevent overflow in execute_instruction
+ */
+fn main() {
+    let input: String = std::fs::read_to_string("../input.txt").expect("Failed to read input file");
+    // Replace the [] since ' ' is already spliting the possible instruction
+    let binding: String = input.replace('[', "").replace(']', "");
+    let possible_input = binding.split(' ').collect::<Vec<&str>>();
+    // Using hashset to only store distinct values
+    let mut possible_values = HashSet::new();
+    execute_all_instruction(&possible_input, 0, &mut possible_values);
+    // facultative sort to print all the number
+    let mut results: Vec<u32> = possible_values.iter().copied().collect();
+    results.sort();
+    println!("{:?}", results);
+    println!("len : {}", results.len());
+    let mut sum = 0;
+    for i in results {
+        sum+=i;
+    }
+    println!("sum : {}", sum);
+
+    
+}
