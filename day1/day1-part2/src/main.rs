@@ -8,6 +8,11 @@ fn main() {
     // order by value
     let mut vec_num: Vec<(u32, u32)> = map_num.into_iter().collect();
     vec_num.sort_by(|a, b| a.1.cmp(&b.1));
-    println!("Result : {}*{}*{}={}", vec_num[0].0, vec_num[1].0, vec_num[2].0, vec_num[0].0 * vec_num[1].0 * vec_num[2].0);
-
+    println!(
+        "Result : {}*{}*{}={}",
+        vec_num[0].0,
+        vec_num[1].0,
+        vec_num[2].0,
+        vec_num[0].0 * vec_num[1].0 * vec_num[2].0
+    );
 }

@@ -21,13 +21,18 @@ fn main() {
             println!("No letter {} in input", c);
             // We check for a lower distance to add
             path_to_add -= 1;
-        }else {
+        } else {
             // If we are on the first letter, then we add 6 since we are already on the first letter
             if path_to_add == 0 {
                 path_to_add = 6;
             }
-            count += path_length*(counts_for_char - 1) + path_to_add;
-            println!("{} + {} for letter {}", path_length*(counts_for_char - 1), path_to_add, c);
+            count += path_length * (counts_for_char - 1) + path_to_add;
+            println!(
+                "{} + {} for letter {}",
+                path_length * (counts_for_char - 1),
+                path_to_add,
+                c
+            );
             // Reset the distance to add for the next letter
             path_to_add = 5;
         }

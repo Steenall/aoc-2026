@@ -9,20 +9,20 @@ fn create_pattern_for_size(line: &str, size: usize) -> Option<String> {
             //println!("Char: {}", i*size+j);
             let current_char = line.chars().nth(j).unwrap();
             if current_char != '?' {
-                if current_suggestion_char_in_pattern == ' ' || current_suggestion_char_in_pattern == current_char {
+                if current_suggestion_char_in_pattern == ' '
+                    || current_suggestion_char_in_pattern == current_char
+                {
                     current_suggestion_char_in_pattern = current_char;
-                }else {
+                } else {
                     //eprintln!("Conflict found at position {} : {} - {}", j, current_suggestion_char_in_pattern, current_char);
                     return None;
                 }
             }
         }
         pattern.push(current_suggestion_char_in_pattern);
-
     }
     Some(pattern)
 }
-
 
 fn main() {
     let input: String = std::fs::read_to_string("../input.txt").expect("Failed to read input file");
@@ -39,7 +39,10 @@ fn main() {
             pattern_length += 1;
         }
         count += pattern_length;
-        println!("Line: {}, Pattern Length: {}, Resulting pattern: {}", line, pattern_length, resulting_pattern);
+        println!(
+            "Line: {}, Pattern Length: {}, Resulting pattern: {}",
+            line, pattern_length, resulting_pattern
+        );
     }
     println!("Number of instructions: {}", count);
 }

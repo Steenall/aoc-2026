@@ -4,7 +4,7 @@ fn check_square(map: &Vec<Vec<bool>>, i: usize, j: usize) -> i32 {
     let max_distance_y = map[i].len() - j;
     for x in 0..max_distance_x {
         for y in 0..max_distance_y {
-            if x == 0  {
+            if x == 0 {
                 continue;
             }
             // if top right
@@ -12,10 +12,15 @@ fn check_square(map: &Vec<Vec<bool>>, i: usize, j: usize) -> i32 {
                 // check bottom corners
                 let x_bottom_left = i - y;
                 let y_bottom_left = j + x;
-                let x_bottom_right =  x_bottom_left + x;
+                let x_bottom_right = x_bottom_left + x;
                 let y_bottom_right = y_bottom_left + y;
-                if x_bottom_right < map.len() && y_bottom_right < map[i].len() && map[x_bottom_right][y_bottom_right] &&
-                    x_bottom_left < map.len() && y_bottom_left < map[i].len() && map[x_bottom_left][y_bottom_left] {
+                if x_bottom_right < map.len()
+                    && y_bottom_right < map[i].len()
+                    && map[x_bottom_right][y_bottom_right]
+                    && x_bottom_left < map.len()
+                    && y_bottom_left < map[i].len()
+                    && map[x_bottom_left][y_bottom_left]
+                {
                     //println!("Square {},{} - {},{} - {},{} - {},{} distance : {};{}", i, j, i + x, j + y, x_bottom_left, y_bottom_left, x_bottom_right, y_bottom_right, x, y);
                     count += 1;
                 }

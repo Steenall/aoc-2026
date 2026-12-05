@@ -27,22 +27,22 @@ fn execute_instruction(instruction: &str, current_value: u32) -> Result<u32, Str
     }
     // single number instruction
     if instruction.len() == 1 {
-        return instruction.parse::<u32>()
-            .map(|value| current_value*10+value)
+        return instruction
+            .parse::<u32>()
+            .map(|value| current_value * 10 + value)
             .map_err(|_| "Invalid number".to_string());
     }
     // exact equal instruction
     let result_fixed_string = match instruction {
         "oct" => Ok(to_octal(current_value.clone())),
-        "bksp" => Ok(current_value/10),
-        _ => Err("No valid instruction found".to_string())
+        "bksp" => Ok(current_value / 10),
+        _ => Err("No valid instruction found".to_string()),
     };
     if result_fixed_string.is_err() {
-
         // replace instruction
         if instruction.contains("->") {
             let char1 = instruction.chars().nth(0).unwrap();
-            let char2 = instruction.chars().nth(instruction.len()-1).unwrap();
+            let char2 = instruction.chars().nth(instruction.len() - 1).unwrap();
             return current_value
                 .to_string()
                 .chars()
@@ -52,7 +52,10 @@ fn execute_instruction(instruction: &str, current_value: u32) -> Result<u32, Str
                 .map_err(|_| "Invalid number".to_string());
         }
         // instruction that ends with a number
-        let num_str = instruction.chars().last().ok_or("Invalid number".to_string())?;
+        let num_str = instruction
+            .chars()
+            .last()
+            .ok_or("Invalid number".to_string())?;
         let current_number = num_str
             .to_string()
             .parse::<u32>()
@@ -67,19 +70,26 @@ fn execute_instruction(instruction: &str, current_value: u32) -> Result<u32, Str
         } else {
             return result_fixed_string;
         }
-    }else {
+    } else {
         return result_fixed_string;
     }
 }
 
-fn execute_all_instruction(instruction_sets : &Vec<&str>, current_value : u32, results : &mut HashSet<u32>){
+fn execute_all_instruction(
+    instruction_sets: &Vec<&str>,
+    current_value: u32,
+    results: &mut HashSet<u32>,
+) {
     if !results.contains(&current_value) && current_value < 10000 {
         results.insert(current_value);
         for i in instruction_sets {
             let next_value = execute_instruction(i, current_value);
             if next_value.is_err() {
-                panic!("error when executing the instruction {} with value {} : {:?}", i, current_value, next_value);
-            }else {
+                panic!(
+                    "error when executing the instruction {} with value {} : {:?}",
+                    i, current_value, next_value
+                );
+            } else {
                 execute_all_instruction(instruction_sets, next_value.unwrap(), results);
             }
         }
@@ -104,9 +114,7 @@ fn main() {
     println!("len : {}", results.len());
     let mut sum = 0;
     for i in results {
-        sum+=i;
+        sum += i;
     }
     println!("sum : {}", sum);
-
-    
 }
