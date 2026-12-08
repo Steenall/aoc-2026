@@ -25,7 +25,7 @@ fn main() {
 
     // We create the grid with the corner on the top left and prepare to fill it starting with line 0, column 1
     println!("Choosen corner : {}", corner);
-    
+
     let number_of_elements = map.len();
     let grid_size = number_of_elements.isqrt();
     let mut grid = vec![0; number_of_elements];
